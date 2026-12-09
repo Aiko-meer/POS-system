@@ -1,0 +1,8 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import '@fontsource-variable/inter/wght.css';
+@import './tokens.css';
+@import './components.css';
+@import './shell.css';
+@import './auth.css';
+@import './dashboard.css';

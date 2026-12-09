@@ -1,0 +1,24 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite",
+        "qa:shell": "node scripts/qa-shell.mjs",
+        "qa:auth": "node scripts/qa-auth.mjs",
+        "qa:dashboard": "node scripts/qa-dashboard.mjs"
+    },
+    "devDependencies": {
+        "laravel-vite-plugin": "^2.0.0",
+        "playwright-core": "^1.65.2",
+        "vite": "^7.0.7"
+    },
+    "dependencies": {
+        "@fontsource-variable/inter": "^5.3.1",
+        "@popperjs/core": "^2.11.8",
+        "bootstrap": "^5.3.9",
+        "bootstrap-icons": "^1.13.2",
+        "chart.js": "^4.6.3"
+    }
+}

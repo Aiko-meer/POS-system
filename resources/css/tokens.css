@@ -1,0 +1,339 @@
+/* ==========================================================================
+   tokens.css — design tokens for the Hardware POS
+   Every colour, space, radius, shadow, layer and motion value lives here.
+   Components must consume these custom properties, never raw hex values.
+   Theming: data-theme="light|dark" on <html>. Navy chrome stays navy.
+   ========================================================================== */
+
+:root {
+    /* Typography ---------------------------------------------------------- */
+    --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+    --text-xs: 0.75rem;    /* 12 */
+    --text-sm: 0.875rem;   /* 14 */
+    --text-md: 1rem;       /* 16 */
+    --text-lg: 1.25rem;    /* 20 */
+    --text-xl: 1.5rem;     /* 24 */
+    --text-2xl: 2rem;      /* 32 */
+
+    --leading-tight: 1.25;
+    --leading-snug: 1.4;
+    --leading-normal: 1.55;
+
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+
+    /* Spacing — 4px base grid --------------------------------------------- */
+    --space-1: 0.25rem;   /* 4  */
+    --space-2: 0.5rem;    /* 8  */
+    --space-3: 0.75rem;   /* 12 */
+    --space-4: 1rem;      /* 16 */
+    --space-5: 1.25rem;   /* 20 */
+    --space-6: 1.5rem;    /* 24 */
+    --space-8: 2rem;      /* 32 */
+    --space-10: 2.5rem;   /* 40 */
+    --space-12: 3rem;     /* 48 */
+    --space-16: 4rem;     /* 64 */
+
+    /* Shape ---------------------------------------------------------------- */
+    --radius-xs: 4px;
+    --radius-input: 8px;
+    --radius-card: 12px;
+    --radius-pill: 999px;
+
+    /* Motion --------------------------------------------------------------- */
+    --dur-fast: 150ms;
+    --dur-base: 200ms;
+    --dur-slow: 250ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --transition-control: color var(--dur-fast) var(--ease-out),
+        background-color var(--dur-fast) var(--ease-out),
+        border-color var(--dur-fast) var(--ease-out),
+        box-shadow var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out);
+
+    /* Layers --------------------------------------------------------------- */
+    --z-base: 0;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1080;
+    --z-toast: 1090;
+}
+
+/* ==========================================================================
+   Light theme (default)
+   ========================================================================== */
+:root,
+[data-theme='light'] {
+    color-scheme: light;
+
+    /* Chrome — navy in both themes */
+    --nav-bg: #0b1f3a;
+    --nav-bg-deep: #07142a;
+    --nav-text: #e5e7eb;
+    --nav-text-muted: #94a3b8;
+    --nav-link: #c3cfe2;
+    --nav-link-active: #ffffff;
+    --nav-border: rgba(255, 255, 255, 0.09);
+    --nav-hover: rgba(255, 255, 255, 0.07);
+    --nav-active-bg: rgba(59, 130, 246, 0.16);
+    --nav-indicator: #3b82f6;
+    --nav-indicator-glow: rgba(59, 130, 246, 0.45);
+    --nav-scrollbar: rgba(148, 163, 184, 0.35);
+    --chrome-highlight: rgba(255, 255, 255, 0.18);
+
+    /* Surfaces */
+    --page-bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #eef2f7;
+
+    /* Text */
+    --text: #0f172a;
+    --text-muted: #5b6b84; /* darkened from #64748B to keep AA on the page tint */
+    --text-subtle: #7c8aa0;
+    --text-on-accent: #ffffff;
+
+    /* Borders */
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+
+    /* Accents */
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-active: #1e40af;
+    --primary-text: #2563eb;
+    --primary-text-hover: #1d4ed8;
+    --primary-tint: rgba(37, 99, 235, 0.12);
+    --primary-tint-strong: rgba(37, 99, 235, 0.2);
+    --focus-ring: rgba(37, 99, 235, 0.35);
+
+    --success: #16a34a;
+    --success-text: #166534;
+    --success-solid: #15803d;
+    --success-solid-hover: #166534;
+    --success-tint: rgba(22, 163, 74, 0.12);
+
+    --warning: #f97316;
+    --warning-text: #b23c0c;
+    --warning-solid: #c2410c;
+    --warning-solid-hover: #9a3412;
+    --warning-tint: rgba(249, 115, 22, 0.12);
+
+    --danger: #dc2626;
+    --danger-text: #b91c1c;
+    --danger-solid: #dc2626;
+    --danger-solid-hover: #b91c1c;
+    --danger-tint: rgba(220, 38, 38, 0.12);
+
+    --info: #0284c7;
+    --info-text: #0369a1;
+    --info-tint: rgba(2, 132, 199, 0.12);
+
+    --neutral-dot: #94a3b8;
+    --neutral-text: #475569;
+    --neutral-tint: rgba(100, 116, 139, 0.12);
+
+    /* Badge palette (text colour is AA-checked against the tint) */
+    --badge-green: var(--success-text);
+    --badge-green-bg: var(--success-tint);
+    --badge-orange: var(--warning-text);
+    --badge-orange-bg: var(--warning-tint);
+    --badge-red: var(--danger-text);
+    --badge-red-bg: var(--danger-tint);
+    --badge-blue: var(--primary-hover);
+    --badge-blue-bg: var(--primary-tint);
+    --badge-gray: var(--neutral-text);
+    --badge-gray-bg: var(--neutral-tint);
+
+    /* Supporting UI */
+    --skeleton-bg: #e8edf4;
+    --skeleton-shine: rgba(255, 255, 255, 0.65);
+    --scrollbar-thumb: #cbd5e1;
+    --select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23475569' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+
+    /* Elevation */
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 1px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+    --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.06);
+    --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================================================
+   Dark theme
+   ========================================================================== */
+[data-theme='dark'] {
+    color-scheme: dark;
+
+    /* Chrome — navy in both themes */
+    --nav-bg: #07142a;
+    --nav-bg-deep: #050f21;
+    --nav-text: #e5e7eb;
+    --nav-text-muted: #94a3b8;
+    --nav-link: #c3cfe2;
+    --nav-link-active: #ffffff;
+    --nav-border: rgba(255, 255, 255, 0.08);
+    --nav-hover: rgba(255, 255, 255, 0.06);
+    --nav-active-bg: rgba(59, 130, 246, 0.18);
+    --nav-indicator: #3b82f6;
+    --nav-indicator-glow: rgba(59, 130, 246, 0.5);
+    --nav-scrollbar: rgba(148, 163, 184, 0.35);
+    --chrome-highlight: rgba(255, 255, 255, 0.18);
+
+    /* Surfaces */
+    --page-bg: #0f172a;
+    --surface: #172033;
+    --surface-2: #1d293f;
+    --surface-3: #243249;
+
+    /* Text */
+    --text: #e5e7eb;
+    --text-muted: #94a3b8;
+    --text-subtle: #7c8aa0;
+    --text-on-accent: #ffffff;
+
+    /* Borders */
+    --border: #263248;
+    --border-strong: #34445f;
+
+    /* Accents — fills use #2563EB so white labels pass AA; text uses a lighter
+       blue on dark surfaces. */
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-active: #1e40af;
+    --primary-text: #60a5fa;
+    --primary-text-hover: #93c5fd;
+    --primary-tint: rgba(59, 130, 246, 0.16);
+    --primary-tint-strong: rgba(59, 130, 246, 0.26);
+    --focus-ring: rgba(96, 165, 250, 0.4);
+
+    --success: #22c55e;
+    --success-text: #4ade80;
+    --success-solid: #15803d;
+    --success-solid-hover: #166534;
+    --success-tint: rgba(34, 197, 94, 0.14);
+
+    --warning: #fb923c;
+    --warning-text: #fdba74;
+    --warning-solid: #c2410c;
+    --warning-solid-hover: #9a3412;
+    --warning-tint: rgba(251, 146, 60, 0.14);
+
+    --danger: #f87171;
+    --danger-text: #fca5a5;
+    --danger-solid: #b91c1c;
+    --danger-solid-hover: #991b1b;
+    --danger-tint: rgba(248, 113, 113, 0.14);
+
+    --info: #38bdf8;
+    --info-text: #7dd3fc;
+    --info-tint: rgba(56, 189, 248, 0.14);
+
+    --neutral-dot: #94a3b8;
+    --neutral-text: #cbd5e1;
+    --neutral-tint: rgba(148, 163, 184, 0.14);
+
+    /* Badge palette */
+    --badge-green: var(--success-text);
+    --badge-green-bg: var(--success-tint);
+    --badge-orange: var(--warning-text);
+    --badge-orange-bg: var(--warning-tint);
+    --badge-red: var(--danger-text);
+    --badge-red-bg: var(--danger-tint);
+    --badge-blue: #93c5fd;
+    --badge-blue-bg: var(--primary-tint);
+    --badge-gray: var(--neutral-text);
+    --badge-gray-bg: var(--neutral-tint);
+
+    /* Supporting UI */
+    --skeleton-bg: #1d293f;
+    --skeleton-shine: rgba(148, 163, 184, 0.12);
+    --scrollbar-thumb: #34445f;
+    --select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+
+    /* Elevation — borders carry depth in dark; shadow kept only for overlays */
+    --shadow-sm: none;
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.5);
+    --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* ==========================================================================
+   Bootstrap 5 bridge
+   Components use Bootstrap classes, but every value resolves to a token above.
+   ========================================================================== */
+:root,
+[data-theme='light'],
+[data-theme='dark'] {
+    --bs-font-sans-serif: var(--font-sans);
+    --bs-body-font-family: var(--font-sans);
+    --bs-body-font-size: var(--text-md);
+    --bs-body-line-height: var(--leading-normal);
+    --bs-body-bg: var(--page-bg);
+    --bs-body-color: var(--text);
+    --bs-secondary-color: var(--text-muted);
+    --bs-tertiary-color: var(--text-subtle);
+    --bs-emphasis-color: var(--text);
+    --bs-heading-color: var(--text);
+    --bs-border-color: var(--border);
+    --bs-border-color-translucent: var(--border);
+    --bs-secondary-bg: var(--surface-2);
+    --bs-tertiary-bg: var(--surface-3);
+    --bs-link-color: var(--primary-text);
+    --bs-link-hover-color: var(--primary-text-hover);
+    --bs-link-color-rgb: 37, 99, 235;
+    --bs-primary: var(--primary);
+    --bs-primary-rgb: 37, 99, 235;
+    --bs-success: var(--success);
+    --bs-success-rgb: 22, 163, 74;
+    --bs-warning: var(--warning);
+    --bs-warning-rgb: 249, 115, 22;
+    --bs-danger: var(--danger);
+    --bs-danger-rgb: 220, 38, 38;
+    --bs-info: var(--info);
+    --bs-info-rgb: 2, 132, 199;
+    --bs-focus-ring-color: var(--focus-ring);
+    --bs-border-radius: var(--radius-input);
+    --bs-border-radius-sm: var(--radius-xs);
+    --bs-border-radius-lg: var(--radius-card);
+    --bs-border-radius-pill: var(--radius-pill);
+    --bs-box-shadow-sm: var(--shadow-sm);
+    --bs-box-shadow: var(--shadow-md);
+    --bs-box-shadow-lg: var(--shadow-lg);
+    --bs-modal-bg: var(--surface);
+    --bs-modal-border-color: var(--border);
+    --bs-modal-header-border-color: var(--border);
+    --bs-modal-footer-border-color: var(--border);
+    --bs-modal-color: var(--text);
+    --bs-dropdown-bg: var(--surface);
+    --bs-dropdown-border-color: var(--border);
+    --bs-dropdown-color: var(--text);
+    --bs-dropdown-link-hover-bg: var(--surface-2);
+    --bs-dropdown-link-active-bg: var(--primary-tint);
+    --bs-dropdown-link-active-color: var(--primary);
+    --bs-table-color: var(--text);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--border);
+    --bs-table-striped-bg: var(--surface-2);
+    --bs-table-striped-color: var(--text);
+    --bs-table-hover-bg: var(--surface-2);
+    --bs-table-hover-color: var(--text);
+    --bs-body-color-rgb: 15, 23, 42;
+}
+
+[data-theme='dark'] {
+    --bs-body-color-rgb: 229, 231, 235;
+    --bs-link-color-rgb: 96, 165, 250;
+    --bs-primary-rgb: 37, 99, 235;
+    --bs-success-rgb: 34, 197, 94;
+    --bs-warning-rgb: 251, 146, 60;
+    --bs-danger-rgb: 248, 113, 113;
+    --bs-info-rgb: 56, 189, 248;
+}
